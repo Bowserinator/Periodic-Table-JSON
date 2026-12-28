@@ -6,6 +6,8 @@ Temperatures such as boiling points and melting points are given in Kelvin.  Den
 Because the unit of `density` depends on the phase, every element also has a `density_unit` key (`"g/L"` or `"g/cm3"`) and a `density_g_cm3` key.
 Gas densities are for 0 °C and 1 atm. For elements that sublime at atmospheric pressure (carbon, arsenic) there is no liquid phase, so `melt` and `boil` both hold the sublimation temperature at 1 atm (not the triple point, which lies at a much higher pressure). For phosphorus, `melt` and `boil` refer to white phosphorus. Values for the heaviest elements are theoretical predictions.
 
+The numeric `atomic_mass` field uses the nominal [CIAAW 2024 standard atomic weight](https://ciaaw.org/atomic-weights.htm), without uncertainty digits. For elements whose standard atomic weights are intervals, it uses the central value from the [CIAAW 2024 abridged table](https://ciaaw.org/abridged-atomic-weights.htm). For elements without standard atomic weights, it uses a representative longest-lived isotope's mass number from [CIAAW's NUBASE2026 compilation](https://ciaaw.org/radioactive-elements.htm), retaining an existing mass number when the compilation lists it among the candidates. These integers are mass numbers, not measured isotope masses. The hypothetical element 119 retains its existing placeholder; it has no recommended weight.
+
 Atomic radii are given in **pm** and are from [Atomic radii of the elements (data page)](https://en.wikipedia.org/wiki/Atomic_radii_of_the_elements_(data_page)).
 The radii is given as an array as some elements have multiple radii.
 
